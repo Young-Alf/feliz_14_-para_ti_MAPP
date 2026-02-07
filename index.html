@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espacio Romántico</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* LOGIN */
+#loginScreen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loginBox {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+input, select {
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+}
+
+/* APP */
+#app {
+  display: none;
+}
+
+/* MENU */
+.menu {
+  position: fixed;
+  left: -250px;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background: #e63946;
+  color: white;
+  padding: 20px;
+  transition: 0.4s;
+}
+
+.menu a {
+  display: block;
+  margin: 15px 0;
+  cursor: pointer;
+}
+
+.menu.active {
+  left: 0;
+}
+
+.menuBtn {
+  position: fixed;
+  left: 10px;
+  top: 10px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.section {
+  padding: 60px 20px;
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.gallery img {
+  width: 150px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+video {
+  width: 250px;
+  margin: 10px;
+}
+
+/* Sopa de letras */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(8, 40px);
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="loginBox">
+    <h2>Ingresa nuestra fecha especial ❤️</h2>
+    <input type="text" id="password" placeholder="Ejemplo: 21/09/2024">
+    <br>
+    <button onclick="login()">Entrar</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="menuBtn" onclick="toggleMenu()">☰</div>
+
+<div class="menu" id="menu">
+  <h3>Menú Romántico</h3>
+  <a onclick="showSection('inicio')">Inicio</a>
+  <a onclick="showSection('musica')">Música</a>
+  <a onclick="showSection('fotos')">Fotografías</a>
+  <a onclick="showSection('videos')">Videos</a>
+  <a onclick="showSection('calendario')">Calendario</a>
+  <a onclick="showSection('juego')">Juego</a>
+</div>
+
+<!-- INICIO -->
+<div class="section active" id="inicio">
+  <h1>Bienvenida ❤️</h1>
+  <p>Este espacio fue creado con amor para guardar nuestros recuerdos.</p>
+</div>
+
+<!-- MUSICA -->
+<div class="section" id="musica">
+  <h2>Música Romántica</h2>
+  <select onchange="cambiarMusica(this.value)">
+    <option value="">Selecciona canción</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Canción 1</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">Canción 2</option>
+  </select>
+  <audio id="player" controls></audio>
+</div>
+
+<!-- FOTOS -->
+<div class="section" id="fotos">
+  <h2>Subir Fotos</h2>
+  <input type="file" accept="image/*" onchange="subirFoto(event)">
+  <div class="gallery" id="galeria"></div>
+</div>
+
+<!-- VIDEOS -->
+<div class="section" id="videos">
+  <h2>Subir Videos</h2>
+  <input type="file" accept="video/*" onchange="subirVideo(event)">
+  <div id="videoGaleria"></div>
+</div>
+
+<!-- CALENDARIO -->
+<div class="section" id="calendario">
+  <h2>Calendario Romántico</h2>
+  <input type="date">
+  <textarea placeholder="Escribe un recuerdo..."></textarea>
+</div>
+
+<!-- JUEGO -->
+<div class="section" id="juego">
+  <h2>Sopa de Letras ❤️</h2>
+  <p>Palabras: AMOR, BESOS, VIDA, UNION</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function login() {
+  const pass = document.getElementById('password').value;
+  if(pass === '21/09/2024') {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  } else {
+    alert('Fecha incorrecta ❤️');
+  }
+}
+
+/* MENU */
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* MUSICA */
+function cambiarMusica(src) {
+  const player = document.getElementById('player');
+  player.src = src;
+  player.play();
+}
+
+/* FOTOS */
+function subirFoto(e) {
+  const file = e.target.files[0];
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    const img = document.createElement('img');
+    img.src = reader.result;
+    document.getElementById('galeria').appendChild(img);
+  }
+
+  reader.readAsDataURL(file);
+}
+
+/* VIDEOS */
+function subirVideo(e) {
+  const file = e.target.files[0];
+  const url = URL.createObjectURL(file);
+
+  const video = document.createElement('video');
+  video.src = url;
+  video.controls = true;
+
+  document.getElementById('videoGaleria').appendChild(video);
+}
+
+/* SOPA DE LETRAS SIMPLE */
+const letras = [
+  'A','M','O','R','B','E','S','O',
+  'V','I','D','A','U','N','I','O',
+  'L','U','Z','C','A','R','I','Ñ',
+  'C','O','R','A','Z','O','N','X',
+  'T','E','Q','U','I','E','R','O',
+  'F','E','L','I','C','I','D','A',
+  'P','A','S','I','O','N','R','S',
+  'A','B','R','A','Z','O','S','L'
+];
+
+const grid = document.getElementById('grid');
+letras.forEach(l => {
+  const div = document.createElement('div');
+  div.className = 'cell';
+  div.textContent = l;
+  grid.appendChild(div);
+});
+
+</script>
+
+</body>
+</html>
